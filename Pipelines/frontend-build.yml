@@ -1,0 +1,51 @@
+# Frontend build and verification pipeline
+# Installs dependencies, builds the Vite project, and executes Playwright end-to-end tests.
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+      - feature/*
+      - release/*
+  paths:
+    include:
+      - frontend/*
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+  paths:
+    include:
+      - frontend/*
+
+variables:
+  NodeVersion: '18.x'
+  WorkingDirectory: 'frontend'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: NodeTool@0
+    displayName: 'Install Node.js $(NodeVersion)'
+    inputs:
+      versionSpec: $(NodeVersion)
+
+  - script: |
+      cd $(WorkingDirectory)
+      npm install
+    displayName: 'Install dependencies'
+
+  - script: |
+      cd $(WorkingDirectory)
+      npm run build
+    displayName: 'Build production bundle'
+
+  - script: |
+      cd $(WorkingDirectory)
+      npx playwright install --with-deps
+      npm run test:e2e -- --reporter=line
+    displayName: 'Run Playwright end-to-end tests'

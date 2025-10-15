@@ -1,4 +1,8 @@
 
+## Frontend chat client
+
+A minimal real-time web client for chat interactions now lives in [`frontend/`](frontend/README.md). It is built with Vite + React + TypeScript, integrates with the existing REST and WebSocket endpoints, includes media upload support, and ships with Playwright end-to-end tests and an Azure DevOps pipeline definition.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a

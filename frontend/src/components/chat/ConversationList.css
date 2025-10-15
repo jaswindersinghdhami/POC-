@@ -1,0 +1,97 @@
+.conversation-list {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 42, 0.76);
+  border-right: 1px solid rgba(148, 163, 184, 0.15);
+  backdrop-filter: blur(16px);
+}
+
+.conversation-list__header {
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.conversation-list__header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.75);
+}
+
+.conversation-list__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.conversation-list__item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.conversation-list__item:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.conversation-list__item--active {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.conversation-list__item-headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+}
+
+.conversation-list__item-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.conversation-list__item-meta {
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.conversation-list__item-participants {
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.conversation-list__item-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(203, 213, 225, 0.88);
+  max-height: 3rem;
+  overflow: hidden;
+}
+
+.conversation-list__typing {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.conversation-list__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: rgba(203, 213, 225, 0.7);
+}
