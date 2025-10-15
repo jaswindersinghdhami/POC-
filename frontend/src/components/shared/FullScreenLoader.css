@@ -1,0 +1,33 @@
+.fullscreen-loader {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: #f8fafc;
+}
+
+.fullscreen-loader__spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid rgba(248, 250, 252, 0.2);
+  border-top-color: #38bdf8;
+  animation: fullscreen-loader-spin 1s linear infinite;
+}
+
+.fullscreen-loader__message {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+@keyframes fullscreen-loader-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

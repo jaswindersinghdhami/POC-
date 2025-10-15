@@ -1,0 +1,28 @@
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.auth-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-form__error {
+  margin: -0.5rem 0 0;
+  color: #f87171;
+  font-size: 0.9rem;
+}
+
+.auth-form__hint {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-form__hint a {
+  color: #38bdf8;
+}
